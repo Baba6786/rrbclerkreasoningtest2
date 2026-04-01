@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ExamPro • RRB Clerk Prelims 2019 - Reasoning Ability (1-40)</title>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;}
+        body{font-family:system-ui,sans-serif;background:#f1f5f9;color:#1e2937;}
+        .page{min-height:100vh;display:none;flex-direction:column;}
+        .active{display:flex;}
+
+        #login{background:linear-gradient(135deg,#1e40af,#3b82f6);align-items:center;justify-content:center;}
+        .login-box{background:white;width:92%;max-width:420px;border-radius:24px;padding:40px 30px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,0.25);}
+        .logo{font-size:48px;font-weight:900;color:#2563eb;margin-bottom:20px;}
+
+        #instructions{position:relative;}
+        .start-btn{position:fixed;bottom:0;left:0;right:0;background:#2563eb;color:white;padding:22px;font-size:22px;font-weight:700;text-align:center;border:none;cursor:pointer;box-shadow:0 -5px 20px rgba(37,99,235,0.4);z-index:100;}
+
+        header{background:white;padding:10px 15px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #e2e8f0;position:sticky;top:0;z-index:100;}
+        .header-logo{font-size:24px;font-weight:800;color:#2563eb;}
+
+        #test{flex-direction:column;height:100vh;overflow:hidden;}
+        .palette{background:white;padding:10px;overflow-x:auto;white-space:nowrap;display:flex;gap:12px;border-bottom:1px solid #e2e8f0;flex-shrink:0;position:sticky;top:58px;z-index:90;}
+        .q-dot{width:40px;height:40px;border-radius:50%;background:#f1f5f9;border:2px solid #cbd5e1;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px;flex-shrink:0;cursor:pointer;}
+        .q-dot.done{background:#22c55e;color:white;border-color:#22c55e;}
+        .q-dot.current{border-color:#2563eb;background:#dbeafe;}
+
+        .test-main{flex:1;display:flex;flex-direction:column;overflow:hidden;}
+        .question-area{flex:1;overflow-y:auto;padding:28px 20px;background:white;}
+        .direction{font-weight:700;font-size:1.15rem;margin-bottom:0.8rem;color:#1e2937;}
+        .para{font-weight:500;font-size:1.15rem;line-height:1.6;margin-bottom:1.6rem;color:#1e2937;}
+        .q-text{font-size:1.15rem;font-weight:600;margin-bottom:28px;line-height:1.45;}
+        .option{padding:18px 24px;margin-bottom:14px;border:2px solid #e2e8f0;border-radius:16px;font-size:1.15rem;cursor:pointer;transition:0.2s;}
+        .option:hover,.option.selected{border-color:#2563eb;background:#eff6ff;}
+        .bottom-nav{padding:16px 20px;background:white;border-top:1px solid #e2e8f0;display:flex;justify-content:space-between;flex-shrink:0;position:sticky;bottom:0;z-index:90;}
+    </style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="login" class="page active">
+    <div class="login-box">
+        <div class="logo">ExamPro</div>
+        <h1 style="font-size:28px;margin:30px 0 20px;">RRB Clerk Prelims 2026<br>Reasoning Ability</h1>
+        <div style="text-align:left;margin-bottom:15px;">
+            <label style="font-size:14px;color:#64748b;">User ID</label>
+            <div style="padding:16px 20px;background:#f1f5f9;border-radius:12px;font-size:18px;font-weight:600;">1011011010</div>
+        </div>
+        <div style="text-align:left;">
+            <label style="font-size:14px;color:#64748b;">Password</label>
+            <input id="pass" type="password" placeholder="Enter Password" style="width:100%;padding:16px;border:2px solid #e2e8f0;border-radius:12px;font-size:18px;">
+        </div>
+        <button onclick="login()" style="margin-top:30px;width:100%;padding:18px;background:#2563eb;color:white;border:none;border-radius:16px;font-size:20px;font-weight:700;">Login</button>
+    </div>
+</div>
+
+<!-- INSTRUCTIONS -->
+<div id="instructions" class="page">
+    <div style="max-width:800px;margin:40px auto;padding:20px;text-align:center;">
+        <div style="font-size:42px;font-weight:900;color:#2563eb;margin-bottom:20px;">ExamPro</div>
+        <h1 style="font-size:32px;margin-bottom:10px;">RRB Clerk Prelims 2026<br>Reasoning Ability</h1>
+        <p style="color:#64748b;font-size:20px;">25 Minutes • 40 Questions • 1 Mark each</p>
+        <div style="margin:60px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;">
+            <div style="background:white;padding:30px;border-radius:20px;box-shadow:0 10px 25px rgba(0,0,0,0.05);">⏰<br><b style="font-size:32px;">25 Min</b><br>Duration</div>
+            <div style="background:white;padding:30px;border-radius:20px;box-shadow:0 10px 25px rgba(0,0,0,0.05);">📋<br><b style="font-size:32px;">40</b><br>Questions</div>
+            <div style="background:white;padding:30px;border-radius:20px;box-shadow:0 10px 25px rgba(0,0,0,0.05);">−0.25<br><b style="font-size:32px;">Negative</b><br>Marking</div>
+        </div>
+    </div>
+    <button class="start-btn" onclick="startTest()">Start Test Now →</button>
+</div>
+
+<!-- TEST PAGE -->
+<div id="test" class="page">
+    <header>
+        <div class="header-logo">RRB Clerk Prelims 2026 Reasoning</div>
+        <div id="timer" style="font-size:20px;font-weight:700;font-family:monospace;color:#1e2937;padding: 10px;">24:59</div>
+        <button onclick="submitTest()" style="background:#ef4444;color:white;padding:10px 30px;border:none;border-radius:12px;font-weight:700;cursor:pointer;">Submit</button>
+    </header>
+    <div class="palette" id="palette"></div>
+    <div class="test-main">
+        <div class="question-area" id="question-area"></div>
+        <div class="bottom-nav">
+            <button onclick="prevQ()" style="padding:14px 40px;border:2px solid #cbd5e1;background:white;border-radius:16px;font-weight:600;font-size:14px;">← Previous</button>
+            <button onclick="nextQ()" style="padding:14px 50px;background:#2563eb;color:white;border:none;border-radius:16px;font-weight:600;font-size:14px;">Next →</button>
+        </div>
+    </div>
+</div>
+
+<!-- SCORE PAGE -->
+<div id="score" class="page" style="background:#f8fafc; align-items:center; justify-content:center; padding:20px;">
+    <div style="background:white; max-width:480px; width:100%; border-radius:24px; padding:40px 30px; box-shadow:0 20px 60px rgba(0,0,0,0.1); text-align:center;">
+        <h1 style="font-size:28px; color:#1e2937; margin-bottom:10px;">Test Completed!</h1>
+        <p style="color:#64748b; margin-bottom:30px;">RRB Clerk Prelims 2026 - Reasoning Ability</p>
+        
+        <div style="margin:30px 0; padding:30px; background:#f1f5f9; border-radius:20px;">
+            <div style="font-size:14px; color:#64748b; margin-bottom:8px;">Your Score</div>
+            <div id="score-main" style="font-size:52px; font-weight:900; color:#2563eb; line-height:1;">0.00</div>
+            <div style="font-size:15px; color:#64748b;">out of 40</div>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:20px; margin:30px 0;">
+            <div style="background:#f1f5f9; padding:20px; border-radius:16px;">
+                <div style="color:#22c55e; font-size:28px; font-weight:700;" id="correct">0</div>
+                <div style="font-size:14px; color:#64748b;">Correct</div>
+            </div>
+            <div style="background:#f1f5f9; padding:20px; border-radius:16px;">
+                <div style="color:#ef4444; font-size:28px; font-weight:700;" id="wrong">0</div>
+                <div style="font-size:14px; color:#64748b;">Wrong</div>
+            </div>
+        </div>
+
+        <div style="margin:30px 0;">
+            <div style="font-size:14px; color:#64748b; margin-bottom:10px;">Accuracy</div>
+            <div style="position:relative; width:180px; height:180px; margin:0 auto;">
+                <svg width="180" height="180" style="transform:rotate(-90deg);">
+                    <circle cx="90" cy="90" r="82" fill="none" stroke="#e2e8f0" stroke-width="16"></circle>
+                    <circle id="pie" cx="90" cy="90" r="82" fill="none" 
+                            stroke="#2563eb" stroke-width="16"
+                            stroke-dasharray="515" stroke-dashoffset="515"
+                            stroke-linecap="round"></circle>
+                </svg>
+                <div style="position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); text-align:center;">
+                    <div id="accuracy" style="font-size:32px; font-weight:700; color:#1e2937;">0</div>
+                    <div style="font-size:14px; color:#64748b;">%</div>
+                </div>
+            </div>
+        </div>
+
+        <div style="display:flex; gap:15px; margin-top:40px;">
+            <button onclick="showAnalysis()" 
+                    style="flex:1; padding:16px; background:#2563eb; color:white; border:none; border-radius:16px; font-weight:700; font-size:17px; cursor:pointer;">
+                View Detailed Analysis
+            </button>
+            <button onclick="restart()" 
+                    style="flex:1; padding:16px; background:white; color:#1e2937; border:2px solid #cbd5e1; border-radius:16px; font-weight:700; font-size:17px; cursor:pointer;">
+                Restart Test
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- ANALYSIS PAGE -->
+<div id="analysis" class="page" style="flex-direction:column;">
+    <header style="background:white; padding:15px 20px; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid #e2e8f0; position:sticky; top:0; z-index:100;">
+        <div style="font-weight:700; color:#2563eb;">Detailed Analysis</div>
+        <button onclick="backToScore()" style="background:#ef4444; color:white; border:none; padding:8px 20px; border-radius:12px; cursor:pointer;">Back to Score</button>
+    </header>
+    <div id="analysis-content" style="flex:1; overflow-y:auto; padding:20px; background:#f8fafc;"></div>
+</div>
+
+<script>
+// ====================== ALL 40 QUESTIONS FROM RRB CLERK PRELIMS 2019 ======================
+const questions = [
+    // Q1–Q5 : Floor Puzzle
+    {direction:"Directions (1-5): Study the following information carefully to answer the given questions:",para:"Seven persons are lives in building which have seven floors. The bottom most floor is numbered as 1, and the floor above 1 is numbered as 2 and so on till the topmost floor is numbered as 7.<br>Not more than three persons live above A. B lives immediately above A. Two person lives between B and C. D lives immediately above G and lives in even numbered floor. F lives above E. F doesn't lives in 5th floor.",q:"Q1. How many person lives between F and C?",opt:["(a) One","(b) Two","(c) Three","(d) More than Three","(e) None"],ans:2,exp:"Three persons live between F and C."},
+    {direction:"Directions (1-5): Study the following information carefully to answer the given questions:",para:"Seven persons are lives in building which have seven floors. The bottom most floor is numbered as 1, and the floor above 1 is numbered as 2 and so on till the topmost floor is numbered as 7.<br>Not more than three persons live above A. B lives immediately above A. Two person lives between B and C. D lives immediately above G and lives in even numbered floor. F lives above E. F doesn't lives in 5th floor.",q:"Q2. What is the position of C with respect to the top of the floor?",opt:["(a) 6th","(b) 4th","(c) 3rd","(d) 5th","(e) 2nd"],ans:3,exp:"C lives on 5th floor from top."},
+    {direction:"Directions (1-5): Study the following information carefully to answer the given questions:",para:"Seven persons are lives in building which have seven floors. The bottom most floor is numbered as 1, and the floor above 1 is numbered as 2 and so on till the topmost floor is numbered as 7.<br>Not more than three persons live above A. B lives immediately above A. Two person lives between B and C. D lives immediately above G and lives in even numbered floor. F lives above E. F doesn't lives in 5th floor.",q:"Q3. If all the persons are arranged alphabetical order from top most floor to bottom most floor, then how many persons floor remains unchanged?",opt:["(a) 1","(b) 2","(c) 3","(d) More than three","(e) None"],ans:1,exp:"Two persons remain unchanged."},
+    {direction:"Directions (1-5): Study the following information carefully to answer the given questions:",para:"Seven persons are lives in building which have seven floors. The bottom most floor is numbered as 1, and the floor above 1 is numbered as 2 and so on till the topmost floor is numbered as 7.<br>Not more than three persons live above A. B lives immediately above A. Two person lives between B and C. D lives immediately above G and lives in even numbered floor. F lives above E. F doesn't lives in 5th floor.",q:"Q4. If F is related to A, similarly E is related to D in the given arrangement, In the same way C is related to ____?",opt:["(a) E","(b) D","(c) G","(d) B","(e) None of those given as option"],ans:2,exp:"C is related to G."},
+    {direction:"Directions (1-5): Study the following information carefully to answer the given questions:",para:"Seven persons are lives in building which have seven floors. The bottom most floor is numbered as 1, and the floor above 1 is numbered as 2 and so on till the topmost floor is numbered as 7.<br>Not more than three persons live above A. B lives immediately above A. Two person lives between B and C. D lives immediately above G and lives in even numbered floor. F lives above E. F doesn't lives in 5th floor.",q:"Q5. Which of the following is true in the given arrangement?",opt:["(a) E lives is 4th floor","(b) Two persons are lives between B and D","(c) Number of person's lives above D is same as below A","(d) Four persons are lives above C","(e) Both (a) and (d)"],ans:4,exp:"Both (a) and (d) are true."},
+
+    // Q6–Q9 : Syllogism
+    {direction:"Directions (6-9): Read the conclusions and then decide which of the given conclusions logically follows from the given statements, disregarding commonly known facts.",para:"",q:"Q6. Statements<br>Only a few well are Mats<br>All Pillows are Mats<br><br>Conclusions<br>I. All well Can Never be Pillow<br>II. At least Some Pillows are well",opt:["(a) Only conclusion I follows","(b) Only conclusion II follows","(c) Either conclusion I or II follows","(d) Neither conclusion I nor II follows","(e) Both conclusion I and II follow"],ans:0,exp:"Only conclusion I follows."},
+    {direction:"Directions (6-9): Read the conclusions and then decide which of the given conclusions logically follows from the given statements, disregarding commonly known facts.",para:"",q:"Q7. Statements<br>All Bamboo are Stick<br>No Bamboo is a Duster<br><br>Conclusions<br>I. No stick is a Duster<br>II. Some Stick are Duster",opt:["(a) Only conclusion I follows","(b) Only conclusion II follows","(c) Either conclusion I or II follows","(d) Neither conclusion I nor II follows","(e) Both conclusion I and II follow"],ans:2,exp:"Either conclusion I or II follows."},
+    {direction:"Directions (6-9): Read the conclusions and then decide which of the given conclusions logically follows from the given statements, disregarding commonly known facts.",para:"",q:"Q8. Statements<br>Only a few Bottles are Lamps<br>No Bottle is ship<br><br>Conclusions<br>I. Some Ship are definitely not Lamps<br>II. All Lamp can never be Ship",opt:["(a) Only conclusion I follows","(b) Only conclusion II follows","(c) Either conclusion I or II follows","(d) Neither conclusion I nor II follows","(e) Both conclusion I and II follow"],ans:1,exp:"Only conclusion II follows."},
+    {direction:"Directions (6-9): Read the conclusions and then decide which of the given conclusions logically follows from the given statements, disregarding commonly known facts.",para:"",q:"Q9. Statements<br>Only a few Boxes are Book<br>All Books are Pens<br><br>Conclusions<br>I. Some Boxes are Pens<br>II. All Pen can never be Boxes",opt:["(a) Only conclusion I follows","(b) Only conclusion II follows","(c) Either conclusion I or II follows","(d) Neither conclusion I nor II follows","(e) Both conclusion I and II follow"],ans:0,exp:"Only conclusion I follows."},
+
+    {direction:"",para:"",q:"Q10. How many such pairs of letters are there in the meaningful word \"MINUTE\" each of which has as many letters between them in the word as in the English alphabet both forward and backward?",opt:["(a) None","(b) One","(c) Two","(d) Three","(e) More than three"],ans:2,exp:"Two such pairs."},
+
+    // Q11–Q15 : Linear Row Puzzle
+    {direction:"Directions (11-15): Study the following information carefully to answer the given questions:",para:"Certain numbers of persons are sitting in a row facing north. M sits fourth to the right of S. Five persons are sitting between M and X. X sits third to the left of P. No one sits to the right of N, who sits immediate right of P. Four persons are sitting between S and U. T sits one of the positions to the left of S. The number of persons sitting between M and U are same as between S and T. Q is second from one of the extreme ends. Not more than two persons sit between Q and U.",q:"Q11. Who sits immediate right of T?",opt:["(a) S","(b) U","(c) Q","(d) P","(e) No one"],ans:2,exp:"Q sits immediate right of T."},
+    {direction:"Directions (11-15): Study the following information carefully to answer the given questions:",para:"Certain numbers of persons are sitting in a row facing north. M sits fourth to the right of S. Five persons are sitting between M and X. X sits third to the left of P. No one sits to the right of N, who sits immediate right of P. Four persons are sitting between S and U. T sits one of the positions to the left of S. The number of persons sitting between M and U are same as between S and T. Q is second from one of the extreme ends. Not more than two persons sit between Q and U.",q:"Q12. As many person sits to the left of U is same as to the right of ____?",opt:["(a) X","(b) U","(c) P","(d) T","(e) S"],ans:0,exp:"X."},
+    {direction:"Directions (11-15): Study the following information carefully to answer the given questions:",para:"Certain numbers of persons are sitting in a row facing north. M sits fourth to the right of S. Five persons are sitting between M and X. X sits third to the left of P. No one sits to the right of N, who sits immediate right of P. Four persons are sitting between S and U. T sits one of the positions to the left of S. The number of persons sitting between M and U are same as between S and T. Q is second from one of the extreme ends. Not more than two persons sit between Q and U.",q:"Q13. How many persons are sits between M and N?",opt:["(a) 8","(b) 7","(c) 11","(d) 4","(e) 9"],ans:4,exp:"9 persons."},
+    {direction:"Directions (11-15): Study the following information carefully to answer the given questions:",para:"Certain numbers of persons are sitting in a row facing north. M sits fourth to the right of S. Five persons are sitting between M and X. X sits third to the left of P. No one sits to the right of N, who sits immediate right of P. Four persons are sitting between S and U. T sits one of the positions to the left of S. The number of persons sitting between M and U are same as between S and T. Q is second from one of the extreme ends. Not more than two persons sit between Q and U.",q:"Q14. If A sits exactly between S and M then what is the position of X with respect to A?",opt:["(a) Fourth to the left","(b) Immediate right","(c) Eighth to the right","(d) Seventh to the left","(e) Fifth to the left"],ans:2,exp:"Eighth to the right."},
+    {direction:"Directions (11-15): Study the following information carefully to answer the given questions:",para:"Certain numbers of persons are sitting in a row facing north. M sits fourth to the right of S. Five persons are sitting between M and X. X sits third to the left of P. No one sits to the right of N, who sits immediate right of P. Four persons are sitting between S and U. T sits one of the positions to the left of S. The number of persons sitting between M and U are same as between S and T. Q is second from one of the extreme ends. Not more than two persons sit between Q and U.",q:"Q15. How many persons are sitting in a row?",opt:["(a) 23","(b) 24","(c) 17","(d) 19","(e) 21"],ans:1,exp:"24 persons."},
+
+    // Q16–Q19 : Circular Arrangement
+    {direction:"Directions (16-19): Study the following information carefully to answer the given questions:",para:"Seven persons are sitting in circular table facing centre. Only one person sits between R and P. T sits third to the right of R. V sits third to the left of S who is not an immediate neighbour of P. Q and U are not immediate neighbours. U sits second to the left of V.",q:"Q16. Who sits immediate left of R?",opt:["(a) The one who sits immediate right of U","(b) Q","(c) T","(d) The one who sits immediate right of P","(e) None of those given as option"],ans:3,exp:"The one who sits immediate right of P."},
+    {direction:"Directions (16-19): Study the following information carefully to answer the given questions:",para:"Seven persons are sitting in circular table facing centre. Only one person sits between R and P. T sits third to the right of R. V sits third to the left of S who is not an immediate neighbour of P. Q and U are not immediate neighbours. U sits second to the left of V.",q:"Q17. How many persons sits between U and V when counted to the left of V?",opt:["(a) One","(b) Two","(c) Three","(d) None","(e) More than three"],ans:0,exp:"One."},
+    {direction:"Directions (16-19): Study the following information carefully to answer the given questions:",para:"Seven persons are sitting in circular table facing centre. Only one person sits between R and P. T sits third to the right of R. V sits third to the left of S who is not an immediate neighbour of P. Q and U are not immediate neighbours. U sits second to the left of V.",q:"Q18. What is the position of Q with respect to P?",opt:["(a) Third to the left","(b) Third to the right","(c) Immediate left","(d) Second to the right","(e) Fourth to the right"],ans:1,exp:"Third to the right."},
+    {direction:"Directions (16-19): Study the following information carefully to answer the given questions:",para:"Seven persons are sitting in circular table facing centre. Only one person sits between R and P. T sits third to the right of R. V sits third to the left of S who is not an immediate neighbour of P. Q and U are not immediate neighbours. U sits second to the left of V.",q:"Q19. If all the persons are arranged alphabetical order starting from P in clockwise direction, then how many persons remains unchanged from his previous position (Excluding P)?",opt:["(a) One","(b) Two","(c) Three","(d) More than three","(e) None"],ans:1,exp:"two person remains unchanged."},
+
+    {direction:"",para:"",q:"Q20. In a certain coded language,<br>\"He will Say\" is coded as \"1 3 9\"<br>\"Say To Him\" is coded as \"3 5 2\"<br>\"He May Do\" is coded as \"8 7 9\"<br>Then, What is the code for \"Will\"?",opt:["(a) 1","(b) 7","(c) 3","(d) 9","(e) Can't be determined"],ans:0,exp:"1."},
+
+    // Q21–Q24 : Inequality
+    {direction:"Direction (21-24): In these questions, a relationship between different elements is shown in the statements. The statements are followed by two conclusions. Give answer:",para:"",q:"Q21. Statement: P≥E≥Z; R≤E<br>Conclusion:<br>I) R < P<br>II) P = R",opt:["(a) If only conclusion I follows.","(b) If only conclusion II follows","(c) If either conclusion I or II follows","(d) If neither conclusion I nor II follows","(e) If both conclusion I and II are follows"],ans:2,exp:"Either I or II follows."},
+    {direction:"Direction (21-24): In these questions, a relationship between different elements is shown in the statements. The statements are followed by two conclusions. Give answer:",para:"",q:"Q22. Statement: S < V > A > T > Y<br>Conclusion:<br>I) Y < V<br>II) A > S",opt:["(a) If only conclusion I follows.","(b) If only conclusion II follows","(c) If either conclusion I or II follows","(d) If neither conclusion I nor II follows","(e) If both conclusion I and II are follows"],ans:0,exp:"Only I follows."},
+    {direction:"Direction (21-24): In these questions, a relationship between different elements is shown in the statements. The statements are followed by two conclusions. Give answer:",para:"",q:"Q23. Statement: K ≤ Q < F ≥ N; R ≥ F<br>Conclusion:<br>I) N < K<br>II) R > Q",opt:["(a) If only conclusion I follows.","(b) If only conclusion II follows","(c) If either conclusion I or II follows","(d) If neither conclusion I nor II follows","(e) If both conclusion I and II are follows"],ans:1,exp:"Only II follows."},
+    {direction:"Direction (21-24): In these questions, a relationship between different elements is shown in the statements. The statements are followed by two conclusions. Give answer:",para:"",q:"Q24. Statement: E ≥ B = J ≥ K > D<br>Conclusion:<br>I) K ≥ E<br>II) D > B",opt:["(a) If only conclusion I follows.","(b) If only conclusion II follows","(c) If either conclusion I or II follows","(d) If neither conclusion I nor II follows","(e) If both conclusion I and II are follows"],ans:3,exp:"Neither follows."},
+
+    {direction:"",para:"",q:"Q25. Find the odd one?",opt:["(a) H K J I","(b) M O N L","(c) A D C B","(d) P S R Q","(e) V Y X W"],ans:1,exp:"M O N L is the odd one."},
+
+    // Q26–Q30 : Parallel Row Arrangement
+    {direction:"Directions (26-30): Study the following information carefully to answer the given questions:",para:"Ten persons are sitting in two parallel rows such that J, K, L, M, and N are sitting in Row 1, facing south and A, B, C, D, and E, are sitting in Row 2 facing north.<br>J sits second from the extreme end of the row. Only one person sits between D and the one who faces J. Two persons sits between B and E. M sits second to the left of the one who faces B. K sits third to the right of the one who faces A. L doesn't faces B.",q:"Q26. Who sits immediate left of N?",opt:["(a) M","(b) The one who faces C","(c) R","(d) The one who faces D","(e) None of those given as option"],ans:3,exp:"The one who faces D."},
+    {direction:"Directions (26-30): Study the following information carefully to answer the given questions:",para:"Ten persons are sitting in two parallel rows such that J, K, L, M, and N are sitting in Row 1, facing south and A, B, C, D, and E, are sitting in Row 2 facing north.<br>J sits second from the extreme end of the row. Only one person sits between D and the one who faces J. Two persons sits between B and E. M sits second to the left of the one who faces B. K sits third to the right of the one who faces A. L doesn't faces B.",q:"Q27. Who sits second to the left of the one who sits opposite to L?",opt:["(a) B","(b) D","(c) C","(d) E","(e) None of those given as option"],ans:2,exp:"C."},
+    {direction:"Directions (26-30): Study the following information carefully to answer the given questions:",para:"Ten persons are sitting in two parallel rows such that J, K, L, M, and N are sitting in Row 1, facing south and A, B, C, D, and E, are sitting in Row 2 facing north.<br>J sits second from the extreme end of the row. Only one person sits between D and the one who faces J. Two persons sits between B and E. M sits second to the left of the one who faces B. K sits third to the right of the one who faces A. L doesn't faces B.",q:"Q28. Who among them sits at extreme end of the row?",opt:["(a) N, M","(b) B, J","(c) L, A","(d) B, N","(e) Both (c) and (d)"],ans:4,exp:"Both (c) and (d)."},
+    {direction:"Directions (26-30): Study the following information carefully to answer the given questions:",para:"Ten persons are sitting in two parallel rows such that J, K, L, M, and N are sitting in Row 1, facing south and A, B, C, D, and E, are sitting in Row 2 facing north.<br>J sits second from the extreme end of the row. Only one person sits between D and the one who faces J. Two persons sits between B and E. M sits second to the left of the one who faces B. K sits third to the right of the one who faces A. L doesn't faces B.",q:"Q29. What is the position J with respect to N?",opt:["(a) Second to the left","(b) Immediate left","(c) Immediate Right","(d) Second to the right","(e) Third to the left"],ans:4,exp:"Third to the left."},
+    {direction:"Directions (26-30): Study the following information carefully to answer the given questions:",para:"Ten persons are sitting in two parallel rows such that J, K, L, M, and N are sitting in Row 1, facing south and A, B, C, D, and E, are sitting in Row 2 facing north.<br>J sits second from the extreme end of the row. Only one person sits between D and the one who faces J. Two persons sits between B and E. M sits second to the left of the one who faces B. K sits third to the right of the one who faces A. L doesn't faces B.",q:"Q30. Four of the five among the following are similar in such a way to form a group, which one of the following doesn't belong to the group?",opt:["(a) N, D","(b) B, K","(c) J, A","(d) M, D","(e) C, L"],ans:4,exp:"C, L does not belong."},
+
+    // Q31–Q34 : Alphanumeric Series
+    {direction:"Directions (31-34): Study the following information carefully to answer the given questions:",para:"8 H E $ 1 3 P T 4 # X Y 9 @ 5 A S ^ C 9 7 D * H J U ! M 1",q:"Q31. How many such numbers are there in the above arrangement, each of which is immediately preceded by a symbol and immediately followed by a number?",opt:["(a) One","(b) Two","(c) Three","(d) Four","(e) None"],ans:0,exp:"One."},
+    {direction:"Directions (31-34): Study the following information carefully to answer the given questions:",para:"8 H E $ 1 3 P T 4 # X Y 9 @ 5 A S ^ C 9 7 D * H J U ! M 1",q:"Q32. Which of the following elements is third to the left of the element which is ninth from the right end?",opt:["(a) ^","(b) S","(c) C","(d) A","(e) None of these"],ans:0,exp:"^."},
+    {direction:"Directions (31-34): Study the following information carefully to answer the given questions:",para:"8 H E $ 1 3 P T 4 # X Y 9 @ 5 A S ^ C 9 7 D * H J U ! M 1",q:"Q33. Which of the following makes first element is exactly between second and third element?",opt:["(a) DCU","(b) !JM","(c) #YP","(d) 1EP","(e) 95A"],ans:3,exp:"!EP."},
+    {direction:"Directions (31-34): Study the following information carefully to answer the given questions:",para:"8 H E $ 1 3 P T 4 # X Y 9 @ 5 A S ^ C 9 7 D * H J U ! M 1",q:"Q34. If all the numbers are removed from the arrangement, then which of the following pairs of elements is exactly in the middle?",opt:["(a) @, A","(b) A, S","(c) A, ^","(d) C, ^","(e) None of these"],ans:1,exp:"A, S."},
+
+    // Q35–Q37 : Direction Sense
+    {direction:"Directions (35-37): Study the following information carefully to answer the given questions:",para:"Point S is 14m to the south of point T.Point P is 12m to the west of point S.Point C is 7m to the south of point D which is 28m to the East of point T. Point B is 10m to the south of point A and 14m to the West of point C.",q:"Q35. What is the direction of P with respect to A?",opt:["(a) South East","(b) South West","(c) East","(d) West","(e) North West"],ans:1,exp:"South West."},
+    {direction:"Directions (35-37): Study the following information carefully to answer the given questions:",para:"Point S is 14m to the south of point T.Point P is 12m to the west of point S.Point C is 7m to the south of point D which is 28m to the East of point T. Point B is 10m to the south of point A and 14m to the West of point C.",q:"Q36. If point X lies 3m to the south of point A, then what is distance between T and X?",opt:["(a) 7m","(b) 14m","(c) 21m","(d) 20m","(e) None of those given as option"],ans:1,exp:"14m."},
+    {direction:"Directions (35-37): Study the following information carefully to answer the given questions:",para:"Point S is 14m to the south of point T.Point P is 12m to the west of point S.Point C is 7m to the south of point D which is 28m to the East of point T. Point B is 10m to the south of point A and 14m to the West of point C.",q:"Q37. If Point G exactly to the east of point S and exactly to the south of point C, then which of the following is true?",opt:["(a) The distance between Point G and point C is 7m","(b) Point G is in Southeast direction with respect to point T","(c) Point D is exactly to the north of point G","(d) Point P and Point G are in straight Line","(e) All are true"],ans:4,exp:"All are true."},
+
+    // Q38–Q40 : Box Weight Puzzle
+    {direction:"Directions (38-40): Study the following information carefully to answer the given questions:",para:"Six Boxes A, B, C, D, E and F are in different weights but not necessary in the same order. Only two boxes are lighter than A. Box F is lighter than C and D. Box D is not the heaviest one. Box B is lighter than F but Heavier than E. The Second heaviest box weight is 119kg and the second lightest box weight is 56kg.",q:"Q38. How many boxes are heavier than F?",opt:["(a) One","(b) Two","(c) Three","(d) More than Three","(e) Cannot be determined"],ans:1,exp:"Two."},
+    {direction:"Directions (38-40): Study the following information carefully to answer the given questions:",para:"Six Boxes A, B, C, D, E and F are in different weights but not necessary in the same order. Only two boxes are lighter than A. Box F is lighter than C and D. Box D is not the heaviest one. Box B is lighter than F but Heavier than E. The Second heaviest box weight is 119kg and the second lightest box weight is 56kg.",q:"Q39. If B+A = 120kg, and D+F is 200kg then what is the sum of weight of box A and F?",opt:["(a) 135 kg","(b) 150 kg","(c) 145 kg","(d) 120 kg","(e) 180 kg"],ans:2,exp:"145 kg."},
+    {direction:"Directions (38-40): Study the following information carefully to answer the given questions:",para:"Six Boxes A, B, C, D, E and F are in different weights but not necessary in the same order. Only two boxes are lighter than A. Box F is lighter than C and D. Box D is not the heaviest one. Box B is lighter than F but Heavier than E. The Second heaviest box weight is 119kg and the second lightest box weight is 56kg.",q:"Q40. If Box G is exactly lies between D and B. Then what will be the possible weight of G?",opt:["(a) 60kg","(b) 55kg","(c) 120kg","(d) 135kg","(e) 48kg"],ans:0,exp:"60kg."}
+];
+
+let current = 0;
+let answers = {};
+let timeLeft = 1500; // 25 minutes
+let timerId;
+const totalQ = questions.length;
+
+function login() {
+    if (document.getElementById('pass').value === "19991010") {
+        document.getElementById('login').classList.remove('active');
+        document.getElementById('instructions').classList.add('active');
+        const elem = document.documentElement;
+        if (elem.requestFullscreen) elem.requestFullscreen().catch(()=>{});
+        else if (elem.webkitRequestFullscreen) elem.webkitRequestFullscreen();
+        else if (elem.msRequestFullscreen) elem.msRequestFullscreen();
+    } else {
+        alert("Wrong Password! Hint: 19991010");
+    }
+}
+
+function startTest() {
+    document.getElementById('instructions').classList.remove('active');
+    document.getElementById('test').classList.add('active');
+    current = 0; answers = {}; timeLeft = 1500;
+    renderPalette();
+    loadQuestion();
+    startTimer();
+}
+
+function startTimer() {
+    clearInterval(timerId);
+    timerId = setInterval(() => {
+        timeLeft--;
+        let m = Math.floor(timeLeft / 60);
+        let s = timeLeft % 60;
+        document.getElementById('timer').textContent = `${m}:${s<10?'0':''}${s}`;
+        if (timeLeft <= 300) document.getElementById('timer').style.color = '#ef4444';
+        if (timeLeft <= 0) submitTest();
+    }, 1000);
+}
+
+function renderPalette() {
+    const pal = document.getElementById('palette');
+    pal.innerHTML = '';
+    for (let i = 0; i < totalQ; i++) {
+        let d = document.createElement('div');
+        d.className = 'q-dot';
+        d.textContent = (i+1);
+        d.onclick = () => { current = i; loadQuestion(); };
+        pal.appendChild(d);
+    }
+}
+
+function loadQuestion() {
+    const q = questions[current];
+    const area = document.getElementById('question-area');
+    let html = '';
+    if (q.direction) html += `<div class="direction">${q.direction}</div>`;
+    if (q.para) html += `<div class="para">${q.para}</div>`;
+    html += `<div class="q-text">${q.q}</div><div id="options"></div>`;
+    area.innerHTML = html;
+
+    const opts = document.getElementById('options');
+    q.opt.forEach((text, i) => {
+        let div = document.createElement('div');
+        div.className = 'option';
+        div.innerHTML = `<span style="font-weight:700;margin-right:16px;">${String.fromCharCode(65+i)}</span>${text}`;
+        div.onclick = () => {
+            if (answers[current] === i) delete answers[current];
+            else answers[current] = i;
+            loadQuestion();
+            updatePalette();
+        };
+        if (answers[current] === i) div.classList.add('selected');
+        opts.appendChild(div);
+    });
+    updatePalette();
+}
+
+function updatePalette() {
+    document.querySelectorAll('.q-dot').forEach((dot, i) => {
+        dot.classList.remove('done', 'current');
+        if (answers[i] !== undefined) dot.classList.add('done');
+        if (i === current) dot.classList.add('current');
+    });
+}
+
+function nextQ() { current = (current + 1) % totalQ; loadQuestion(); }
+function prevQ() { current = (current - 1 + totalQ) % totalQ; loadQuestion(); }
+
+function submitTest() {
+    clearInterval(timerId);
+    let correct = 0, wrong = 0;
+    questions.forEach((q, i) => {
+        if (answers[i] === q.ans) correct++;
+        else if (answers[i] !== undefined) wrong++;
+    });
+    const rawScore = correct - (wrong * 0.25);
+    const accuracy = (correct + wrong) > 0 ? Math.round((correct / (correct + wrong)) * 100) : 0;
+
+    document.getElementById('score-main').textContent = rawScore.toFixed(2);
+    document.getElementById('accuracy').textContent = accuracy;
+    document.getElementById('correct').textContent = correct;
+    document.getElementById('wrong').textContent = wrong;
+    const pie = document.getElementById('pie');
+    if (pie) pie.style.strokeDashoffset = 515 - (515 * accuracy / 100);
+
+    document.getElementById('test').classList.remove('active');
+    document.getElementById('score').classList.add('active');
+}
+
+function showAnalysis() {
+    document.getElementById('score').classList.remove('active');
+    document.getElementById('analysis').classList.add('active');
+    let html = '';
+    questions.forEach((q, i) => {
+        let userAns = answers[i];
+        let status = userAns === q.ans ? '<span style="color:#22c55e;font-weight:700;">✓ Correct</span>' :
+                     (userAns !== undefined ? '<span style="color:#ef4444;font-weight:700;">✗ Wrong</span>' : '<span style="color:#ca8a04;">Not attempted</span>');
+        html += `
+        <div style="margin-bottom:40px;padding-bottom:25px;border-bottom:1px solid #e2e8f0;">
+            ${q.direction ? `<div class="direction">${q.direction}</div>` : ''}
+            ${q.para ? `<div class="para">${q.para}</div>` : ''}
+            <div style="font-size:1.25rem;margin-bottom:16px;"><strong>Q${i+1}.</strong> ${q.q}</div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:20px;">
+                ${q.opt.map((o,idx) => `
+                    <div style="padding:15px;border-radius:12px;background:${idx===q.ans?'#bbf7d0':(idx===userAns?'#fecaca':'#f1f5f9')}">
+                        ${String.fromCharCode(65+idx)}. ${o}
+                    </div>
+                `).join('')}
+            </div>
+            <div style="font-size:1rem;margin-top:10px;">${status}</div>
+            <div style="margin-top:12px;color:#4b5563;">Explanation: ${q.exp}</div>
+        </div>`;
+    });
+    document.getElementById('analysis-content').innerHTML = html;
+}
+
+function backToScore() {
+    document.getElementById('analysis').classList.remove('active');
+    document.getElementById('score').classList.add('active');
+}
+
+function restart() { location.reload(); }
+</script>
+</body>
+</html>
